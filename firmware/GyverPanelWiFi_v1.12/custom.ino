@@ -433,7 +433,6 @@ void processEffect(uint8_t aMode) {
     case MC_PATTERNS:            patternRoutine(); break;
     case MC_SINWAVES:            sinwavesRoutine(); break;
     case MC_POPCORN:             popcornRoutine(); break;
-    case MC_DNA:                 DNARoutine(); break;
     case MC_BALLS_BOUNCE:        bounceRoutine(); break;
     case MC_SPIRO:               spiroRoutine(); break;
     case MC_SMOKEBALLS:          smokeballsRoutine(); break;
@@ -452,7 +451,7 @@ void processEffect(uint8_t aMode) {
     case MC_PICASSO:             picassoSelector(); break;
     case MC_LUMENJER:            lumenjerRoutine(); break;
     case MC_SPHERES:             spheresRoutine(); break;
-    case MC_POOL:                poolRoutine(); break;  
+    case MC_MARIO:               marioRoutine(); break;  
     case MC_SMOKE:               smokeRoutine(); break;   
     case MC_PULSE:               pulseRoutine(); break;   
     case MC_WATERFALL:           waterfallRoutine(); break; 
@@ -464,12 +463,12 @@ void processEffect(uint8_t aMode) {
     case MC_AURORA:              auroraRoutine(); break; 
     case MC_CLOCKS:              clocks(); break;
     case MC_FIREWORKS:           salute(); break;
-    case MC_TRACKS:              Swirl(); break;         
+    case MC_DANDELIONS:          Dandelions(); break;         
     case MC_PAINT:               paint(); break; 
     case MC_CANDLE:              FeatherCandleRoutine(); break; 
     case MC_RUBICK:              rubikRoutine(); break; 
     case MC_FRIZZLE:             ColorFrizzles(); break; 
-    case MC_LOTUS:               LotusFlower(); break; 
+    case MC_BUTTERFLY:           butterflyRoutine(); break; 
     case MC_TREE:                ChristmasTree(); break; 
     case MC_WEBTOOLS:            WebTools(); break; 
     case MC_CONTACTS:            Contacts(); break;
@@ -479,9 +478,10 @@ void processEffect(uint8_t aMode) {
     case MC_BYEFFECT:            ByEffect(); break;
     case MC_EFFECTSTARS:         EffectStars(); break;
     case MC_LIQUIDLAMP:          LiquidLamp(); break;
-    case MC_SERPENTINE:          Serpentine(); break;
+    case MC_LOOPS:               loopsRoutine(); break;
     case MC_TIXY:                TixyLand(); break;
     case MC_SPIN:                Spin(); break;
+    case MC_PONG:                pingPongRoutine(); break;
     case MC_TEST_ORDER:          testColorOrder(); break;
     
     #ifdef MC_IMAGE
@@ -565,7 +565,6 @@ void releaseEffectResources(uint8_t aMode) {
     case MC_PATTERNS:            break;
     case MC_SINWAVES:            break;
     case MC_POPCORN:             break;
-    case MC_DNA:                 break;
     case MC_BALLS_BOUNCE:        break;
     case MC_SPIRO:               break;
     case MC_SMOKEBALLS:          break;
@@ -584,7 +583,7 @@ void releaseEffectResources(uint8_t aMode) {
     case MC_PICASSO:             break;
     case MC_LUMENJER:            break;
     case MC_SPHERES:             break;
-    case MC_POOL:                break;  
+    case MC_MARIO:               break;  
     case MC_SMOKE:               break; 
     case MC_PULSE:               break; 
     case MC_WATERFALL:           break; 
@@ -596,12 +595,12 @@ void releaseEffectResources(uint8_t aMode) {
     case MC_AURORA:              break; 
     case MC_CLOCKS:              break;
     case MC_FIREWORKS:           break;
-    case MC_TRACKS:              break;         
+    case MC_DANDELIONS:          break;         
     case MC_PAINT:               break;
     case MC_CANDLE:              break; 
     case MC_RUBICK:              rubikRoutineRelease(); break; 
     case MC_FRIZZLE:             break; 
-    case MC_LOTUS:               break; 
+    case MC_BUTTERFLY:           break; 
     case MC_TREE:                break; 
     case MC_WEBTOOLS:            break; 
     case MC_CONTACTS:            break; 
@@ -611,7 +610,7 @@ void releaseEffectResources(uint8_t aMode) {
     case MC_BYEFFECT:            break;
     case MC_EFFECTSTARS:         break;
     case MC_LIQUIDLAMP:          break;
-    case MC_SERPENTINE:          break;
+    case MC_LOOPS:               break;
     case MC_TIXY:                break;
     case MC_SPIN:                break;
     case MC_TEST_ORDER:          break;
@@ -795,8 +794,9 @@ void setTimersForMode(uint8_t aMode) {
     if (efSpeed == 0) efSpeed = 1;
     // Эти режимы смотрятся (работают) только на максимальной скорости;
     if (aMode == MC_PAINTBALL || aMode == MC_SWIRL || aMode == MC_FLICKER || aMode == MC_PACIFICA || aMode == MC_LIFE ||
-        aMode == MC_SHADOWS || aMode == MC_PRIZMATA || aMode == MC_WEATHER || aMode == MC_ARKANOID ||
-        aMode == MC_TETRIS || aMode == MC_FLAPPY || aMode == MC_RUNNER || aMode == MC_PATTERNS || aMode == MC_STARS || aMode == MC_STARS2
+        aMode == MC_SHADOWS || aMode == MC_PRIZMATA || aMode == MC_WEATHER || aMode == MC_ARKANOID || aMode == MC_BUTTERFLY || 
+        aMode == MC_TETRIS || aMode == MC_FLAPPY || aMode == MC_RUNNER || aMode == MC_PATTERNS || aMode == MC_STARS ||
+        aMode == MC_PYTHON || aMode == MC_STARS2
         #ifdef MC_IMAGE
          || aMode == MC_IMAGE
         #endif  
@@ -827,9 +827,6 @@ void setTimersForMode(uint8_t aMode) {
         effectTimer.setInterval(efSpeed);
       } else
       if (aMode == MC_POPCORN) {
-        effectTimer.setInterval(efSpeed);
-      } else
-      if (aMode == MC_DNA) {
         effectTimer.setInterval(efSpeed);
       } else
       if (aMode == MC_BALLS_BOUNCE) {
@@ -886,7 +883,7 @@ void setTimersForMode(uint8_t aMode) {
       if (aMode == MC_SPHERES) {
         effectTimer.setInterval(efSpeed);
       } else
-      if (aMode == MC_POOL) {
+      if (aMode == MC_MARIO) {
         effectTimer.setInterval(efSpeed);
       } else
       if (aMode == MC_SMOKE) {
@@ -925,7 +922,7 @@ void setTimersForMode(uint8_t aMode) {
       if (aMode == MC_FIREWORKS) {
         effectTimer.setInterval(efSpeed);
       } else 
-      if (aMode == MC_TRACKS) {
+      if (aMode == MC_DANDELIONS) {
         effectTimer.setInterval(efSpeed);
       } else 
       if (aMode == MC_PAINT) {
@@ -940,9 +937,6 @@ void setTimersForMode(uint8_t aMode) {
       if (aMode == MC_FRIZZLE) {
         effectTimer.setInterval(efSpeed);
       } else
-      if (aMode == MC_LOTUS) {
-        effectTimer.setInterval(efSpeed);
-      } else 
       if (aMode == MC_TREE) {
         effectTimer.setInterval(efSpeed);
       } else 
@@ -964,7 +958,7 @@ void setTimersForMode(uint8_t aMode) {
       if (aMode == MC_LIQUIDLAMP) {
         effectTimer.setInterval(efSpeed);
       } else 
-      if (aMode == MC_SERPENTINE) {
+      if (aMode == MC_LOOPS) {
         effectTimer.setInterval(efSpeed);
       } else 
       if (aMode == MC_TIXY) {
@@ -972,10 +966,11 @@ void setTimersForMode(uint8_t aMode) {
       } else 
       if (aMode == MC_SPIN) {
         effectTimer.setInterval(efSpeed);
-      } else 
-      if (aMode == MC_PYTHON) {
+      } else
+      if (aMode == MC_PONG) {
         effectTimer.setInterval(efSpeed);
-      } else {
+      } else 
+      {
         effectTimer.setInterval(10);
       }
     } else if (aMode == MC_MAZE) {

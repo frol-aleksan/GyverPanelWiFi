@@ -1564,7 +1564,7 @@ void parsing() {
                   // При получении параметра эффекта "Кудри" - надо переинициализировать эффект
                   FastLED.clear();
                   loadingFlag = true;
-                } else if (thisMode == tmp_eff && tmp_eff == MC_LOTUS) {
+                } else if (thisMode == tmp_eff && tmp_eff == MC_BUTTERFLY) {
                   // При получении параметра эффекта "Лотос" - надо переинициализировать эффект
                   FastLED.clear();
                   loadingFlag = true;
@@ -1584,10 +1584,6 @@ void parsing() {
                   // При получении параметра эффекта "Круг" - надо переинициализировать эффект
                   FastLED.clear();
                   loadingFlag = true;
-                } else if (thisMode == tmp_eff && tmp_eff == MC_DNA) {
-                  // При получении параметра эффекта "ДНК" - надо переинициализировать эффект
-                  FastLED.clear();
-                  loadingFlag = true;
                 } else if (thisMode == tmp_eff && tmp_eff == MC_PULSE) {
                   // При получении параметра эффекта "Пульс" - надо переинициализировать эффект
                   FastLED.clear();
@@ -1600,10 +1596,14 @@ void parsing() {
                   // При получении параметра эффекта "Песочные часы" - надо переинициализировать эффект
                   FastLED.clear();
                   loadingFlag = true;
-                } else if (thisMode == tmp_eff && tmp_eff == MC_SERPENTINE) {
-                  // При получении параметра эффекта "Серпантин" - надо переинициализировать эффект
+                } else if (thisMode == tmp_eff && tmp_eff == MC_LOOPS) {
+                  // При получении параметра эффекта "Петли" - надо переинициализировать эффект
                   FastLED.clear();
-                  loadingFlag = true;
+                  loadingFlag = true; 
+                } else if (thisMode == tmp_eff && tmp_eff == MC_DANDELIONS) {
+                  // При получении параметра эффекта "Одуванчик" - надо переинициализировать эффект
+                  FastLED.clear();
+                  loadingFlag = true;    
                 } else if (thisMode == tmp_eff && tmp_eff == MC_ATTRACT) {
                   // При получении параметра эффекта "Притяжение" - надо переинициализировать эффект
                   FastLED.clear();
@@ -1636,7 +1636,7 @@ void parsing() {
                   // При получении параметра эффекта "Лаволампа" - надо переинициализировать эффект
                   FastLED.clear();
                   loadingFlag = true;
-                } else if (thisMode == tmp_eff && tmp_eff == MC_POOL) {
+                } else if (thisMode == tmp_eff && tmp_eff == MC_MARIO) {
                   // При получении параметра эффекта "Бассейн" - надо переинициализировать эффект
                   FastLED.clear();
                   loadingFlag = true;
@@ -1698,6 +1698,10 @@ void parsing() {
                   // Если установлен вариант - "случайный" - продолжаем показывать тот что был
                   loadingFlag = effectScaleParam2[tmp_eff] != 0;
                 } else if (thisMode == tmp_eff && tmp_eff == MC_PULSE) {
+                  // При получении параметра 2 эффекта "Пульс" (вариант эффекта) - надо переинициализировать эффект
+                  // Если установлен вариант - "случайный" - продолжаем показывать тот что был
+                  loadingFlag = effectScaleParam2[tmp_eff] != 0;
+                } else if (thisMode == tmp_eff && tmp_eff == MC_LOOPS) {
                   // При получении параметра 2 эффекта "Пульс" (вариант эффекта) - надо переинициализировать эффект
                   // Если установлен вариант - "случайный" - продолжаем показывать тот что был
                   loadingFlag = effectScaleParam2[tmp_eff] != 0;
@@ -1773,6 +1777,10 @@ void parsing() {
                   // При получении параметра 2 эффекта "Питон" -  вид - надо переинициализировать эффект
                   // Если установлен вариант - "случайный" - продолжаем показывать тот что был
                   loadingFlag = effectScaleParam2[tmp_eff] != 0;
+                } else if (thisMode == tmp_eff && tmp_eff == MC_BUTTERFLY) {
+                  // При получении параметра 2 эффекта "Бабочки" -  вид - надо переинициализировать эффект
+                  // Если установлен вариант - "случайный" - продолжаем показывать тот что был
+                  loadingFlag = effectScaleParam2[tmp_eff] != 0;  
                 } else if (thisMode == tmp_eff && tmp_eff == MC_LIQUIDLAMP) {
                   // При получении параметра 2 эффекта "Лампа" -  вид - надо переинициализировать эффект
                   // Если установлен вариант - "случайный" - продолжаем показывать тот что был
@@ -1938,9 +1946,9 @@ void parsing() {
                         putEffectContrast(MC_LIQUIDLAMP, intData[3]);
                         loadingFlag = true;
                       } else
-                      if (tmp_eff == MC_POOL) { //используем ползунок контраста не по назначению, а именно как второй изменяемый параметр для эффекта "Бассейн"
+                      if (tmp_eff == MC_MARIO) { //используем ползунок контраста не по назначению, а именно как второй изменяемый параметр для эффекта "Бассейн"
                         sNEW = intData[3];
-                        putEffectContrast(MC_POOL, intData[3]);
+                        putEffectContrast(MC_MARIO, intData[3]);
                         loadingFlag = true;
                       } else
                       if (tmp_eff == MC_PAINT) { //используем ползунок контраста не по назначению, а именно как второй изменяемый параметр для эффекта "Краски"
@@ -3517,12 +3525,13 @@ String getStateValue(String &key, int8_t effect, JsonVariant* value = nullptr) {
     if (value) {
       if (effect == MC_PACIFICA || effect == MC_DAWN_ALARM || effect == MC_MAZE || effect == MC_SNAKE || effect == MC_TETRIS ||
           effect == MC_ARKANOID || effect == MC_FLAPPY || effect == MC_RUNNER || effect == MC_CLOCK || effect == MC_FRIZZLE ||
-          effect == MC_DNA || effect == MC_NEXUS || effect == MC_WEBTOOLS || effect == MC_EFFECTSTARS || effect == MC_SPIN ||
+          effect == MC_NEXUS || effect == MC_WEBTOOLS || effect == MC_EFFECTSTARS ||/* effect == MC_SPIN ||*/ effect == MC_PONG || 
           effect == MC_SINUSOID3 || effect == MC_RINGS || effect == MC_ATTRACT || effect == MC_FAIRY || effect == MC_TIXY || 
-          effect == MC_OSCILLATING || effect == MC_LLAND || effect == MC_SAND || effect == MC_WAVES || effect == MC_SERPENTINE || 
-          effect == MC_METABALLS || effect == MC_PICASSO || effect == MC_LUMENJER || effect == MC_BYEFFECT || effect == MC_LOTUS ||
+          effect == MC_OSCILLATING || effect == MC_LLAND || effect == MC_SAND || effect == MC_WAVES || effect == MC_LOOPS ||  
+          effect == MC_METABALLS || effect == MC_PICASSO || effect == MC_LUMENJER || effect == MC_BYEFFECT || effect == MC_BUTTERFLY ||
           effect == MC_SMOKE || effect == MC_PULSE || effect == MC_WHIRL || effect == MC_FLOCK || effect == MC_RAINBOWSNAKE ||
-          effect == MC_RUBICK || effect == MC_TRACKS || effect == MC_TREE || effect == MC_HOURGLASS || effect == MC_TEST_ORDER
+          effect == MC_RUBICK || effect == MC_TREE || effect == MC_DANDELIONS || effect == MC_HOURGLASS || effect == MC_MARIO || 
+          effect == MC_TEST_ORDER
         #if (USE_SD == 1)
           || effect == MC_SDCARD
         #endif
@@ -3535,12 +3544,13 @@ String getStateValue(String &key, int8_t effect, JsonVariant* value = nullptr) {
     }
     return str + "BE:" +  (effect == MC_PACIFICA || effect == MC_DAWN_ALARM || effect == MC_MAZE || effect == MC_SNAKE || effect == MC_TETRIS ||
                            effect == MC_ARKANOID || effect == MC_FLAPPY || effect == MC_RUNNER || effect == MC_CLOCK || effect == MC_FRIZZLE ||
-                           effect == MC_DNA || effect == MC_NEXUS || effect == MC_WEBTOOLS || effect == MC_EFFECTSTARS || effect == MC_SPIN || 
+                           effect == MC_NEXUS || effect == MC_WEBTOOLS || effect == MC_EFFECTSTARS || /*effect == MC_SPIN ||*/ effect == MC_PONG || 
                            effect == MC_SINUSOID3 || effect == MC_RINGS || effect == MC_ATTRACT || effect == MC_FAIRY || effect == MC_TIXY || 
-                           effect == MC_OSCILLATING || effect == MC_LLAND || effect == MC_SAND || effect == MC_WAVES || effect == MC_SERPENTINE || 
-                           effect == MC_METABALLS || effect == MC_PICASSO || effect == MC_LUMENJER || effect == MC_BYEFFECT || effect == MC_LOTUS ||
+                           effect == MC_OSCILLATING || effect == MC_LLAND || effect == MC_SAND || effect == MC_WAVES || effect == MC_LOOPS ||
+                           effect == MC_METABALLS || effect == MC_PICASSO || effect == MC_LUMENJER || effect == MC_BYEFFECT || effect == MC_BUTTERFLY ||
                            effect == MC_SMOKE || effect == MC_PULSE || effect == MC_WHIRL || effect == MC_FLOCK || effect == MC_RAINBOWSNAKE ||
-                           effect == MC_RUBICK || effect == MC_TRACKS || effect == MC_TREE || effect == MC_HOURGLASS || effect == MC_TEST_ORDER
+                           effect == MC_RUBICK || effect == MC_TREE || effect == MC_DANDELIONS || effect == MC_HOURGLASS || effect == MC_MARIO ||
+                           effect == MC_TEST_ORDER
                          #if (USE_SD == 1)
                            || effect == MC_SDCARD
                          #endif
@@ -4545,7 +4555,7 @@ String getParamForMode(uint8_t mode) {
     case MC_OSCILLATING:
     case MC_WHIRL:
     case MC_BYEFFECT:
-    case MC_TRACKS:
+    case MC_PONG: 
     case MC_SDCARD:
     case MC_TEST_ORDER:
 #ifdef MC_IMAGE
@@ -4618,6 +4628,14 @@ String getParam2ForMode(uint8_t mode) {
       //           Маркер типа - список выбора         0-9                     0               1         2         3         4         5         6         7         8         9
       str = String(F("L>")) + String(effectScaleParam2[thisMode]) + String(F(">Случайный выбор,Вариант 1,Вариант 2,Вариант 3,Вариант 4,Вариант 5,Вариант 6,Вариант 7,Вариант 8,Авто"));
       break;
+      
+    case MC_LOOPS:
+      // Эффект "Петли" имеет несколько вариантов - список выбора варианта отображения
+      // Дополнительный параметр представлен в приложении списком выбора
+      //           Маркер типа - список выбора         0-3                     0               1   2         3
+      str = String(F("L>")) + String(effectScaleParam2[thisMode]) + String(F(">Случайный выбор,ДНК,Серпантин,Авто"));
+      break;
+      
     case MC_FLOCK:
       // Эффект "Стая" имеет несколько вариантов - список выбора варианта отображения
       // Дополнительный параметр представлен в приложении списком выбора
@@ -4645,8 +4663,8 @@ String getParam2ForMode(uint8_t mode) {
     case MC_CLOCKS:
       // Эффект "Часы с циферблатом" имеет несколько вариантов - список выбора варианта отображения
       // Дополнительный параметр представлен в приложении списком выбора
-      //           Маркер типа - список выбора         0-2                     0               1                        2
-      str = String(F("L>")) + String(effectScaleParam2[thisMode]) + String(F(">Случайный выбор,Одноцветный циферблат,Разноцветный циферблат"));
+      //           Маркер типа - список выбора         0-4                     0               1                2                 3                             4
+      str = String(F("L>")) + String(effectScaleParam2[thisMode]) + String(F(">Случайный выбор,Одноцветные часы,Разноцветные часы,Одноцветные часы с сегментами,Разноцветные часы с сегментами"));
       break;
     case MC_FIREWORKS:
       // Эффект "Салют" имеет несколько вариантов - список выбора варианта отображения
@@ -4678,12 +4696,17 @@ String getParam2ForMode(uint8_t mode) {
     case MC_NOISE_EFFECTS:
       // Дополнительный параметр представлен в приложении списком выбора
       //           Маркер типа - список выбора         0-60                    0               1           2      3    4      5      6      7     8           9        10   11      12       13         14          15          16         17         18           19            20             21    22        23            24       25       26      27       28    29        30   31        32               33        34    35   36     37         38       39       40     41        42          43            44            45         46           47           48           49             50        51         52             53        54          55        56       57               58      59  60 
-      str = String(F("L>")) + String(effectScaleParam2[thisMode]) + String(F(">Случайный выбор,Цветной шум,Облака,Лава,Плазма,Радуга,Павлин,Зебра,Шумящий лес,Переливы,Жара,Водопад,WoodFire,NormalFire,NormalFire2,LithiumFire,SodiumFire,CopperFire,RubidiumFire,PotassiumFire,Морской прибой,Закат,dkbluered,Оптимус Прайм,warmGrad,coldGrad,hotGrad,pinkGrad,comfy,Киберпанк,girl,Рождество,Кислотные брызги,Синий дым,gummy,Тигр,Аврора,rainClouds,redwhite,ib_jul01,rgi_15,retro2_16,Analogous_1,pinksplash_08,pinksplash_07,Coral_reef,ocean_breeze,landscape_64,landscape_33,rainbowsherbet,gr65_hult,GMT_drywet,emerald_dragon,Colorfull,Pink_Purple,autumn_19,daybreak,Blue_Cyan_Yellow,bhw1_28,rbw,Авто"));  /*pacifica_palette_1,pacifica_palette_2,pacifica_palette_3,*/
+      str = String(F("L>")) + String(effectScaleParam2[thisMode]) + String(F(">Случайный выбор,Цветной шум,Облака,Лава,Плазма,Радуга,Павлин,Зебра,Шумящий лес,Переливы,Жара,Водопад,WoodFire,NormalFire,NormalFire2,LithiumFire,SodiumFire,CopperFire,RubidiumFire,PotassiumFire,Морской прибой,Закат,dkbluered,Оптимус Прайм,warmGrad,coldGrad,hotGrad,pinkGrad,comfy,Киберпанк,girl,Рождество,Кислотные брызги,Синий дым,gummy,Тигр,Аврора,rainClouds,redwhite,ib_jul01,rgi_15,retro2_16,Analogous_1,pinksplash_08,pinksplash_07,Coral_reef,ocean_breeze,landscape_64,landscape_33,rainbowsherbet,gr65_hult,GMT_drywet,emerald_dragon,Colorfull,Pink_Purple,autumn_19,daybreak,Blue_Cyan_Yellow,bhw1_28,rbw,Авто"));
       break;
     case MC_PYTHON:
       // Дополнительный параметр представлен в приложении списком выбора
       //           Маркер типа - список выбора         0-61                    0               1      2    3      4      5      6           7        8    9       10       11         12          13          14         15         16           17            18             19    20        21            22       23       24      25       26    27        28   29        30               31        32    33   34     35         36                 37                 38                 39       40       41     42        43          44            45            48         47           48           49           50             51        52         53             54        55          56        57       58               59      60  61
       str = String(F("L>")) + String(effectScaleParam2[thisMode]) + String(F(">Случайный выбор,Облака,Лава,Плазма,Радуга,Павлин,Шумящий лес,Переливы,Жара,Водопад,WoodFire,NormalFire,NormalFire2,LithiumFire,SodiumFire,CopperFire,RubidiumFire,PotassiumFire,Морской прибой,Закат,dkbluered,Оптимус Прайм,warmGrad,coldGrad,hotGrad,pinkGrad,comfy,Киберпанк,girl,Рождество,Кислотные брызги,Синий дым,gummy,Тигр,Аврора,rainClouds,pacifica_palette_1,pacifica_palette_2,pacifica_palette_3,redwhite,ib_jul01,rgi_15,retro2_16,Analogous_1,pinksplash_08,pinksplash_07,Coral_reef,ocean_breeze,landscape_64,landscape_33,rainbowsherbet,gr65_hult,GMT_drywet,emerald_dragon,Colorfull,Pink_Purple,autumn_19,daybreak,Blue_Cyan_Yellow,bhw1_28,rbw,Авто"));
+      break;
+    case MC_BUTTERFLY:
+      // Дополнительный параметр представлен в приложении списком выбора
+      //           Маркер типа - список выбора         0-47                    0               1      2    3      4      5      6           7        8    9       10       11         12          13          14         15         16           17            18             19    20        21            22       23       24      25       26    27        28   29    30     31       32        33          34            35            36         37             38        39         40        41          42        43       44               45      46  47
+      str = String(F("L>")) + String(effectScaleParam2[thisMode]) + String(F(">Случайный выбор,Облака,Лава,Плазма,Радуга,Павлин,Шумящий лес,Переливы,Жара,Водопад,WoodFire,NormalFire,NormalFire2,LithiumFire,SodiumFire,CopperFire,RubidiumFire,PotassiumFire,Морской прибой,Закат,dkbluered,Оптимус Прайм,warmGrad,coldGrad,hotGrad,pinkGrad,comfy,Киберпанк,girl,gummy,Аврора,redwhite,retro2_16,Analogous_1,pinksplash_08,pinksplash_07,Coral_reef,rainbowsherbet,gr65_hult,GMT_drywet,Colorfull,Pink_Purple,autumn_19,daybreak,Blue_Cyan_Yellow,bhw1_28,rbw,Авто"));
       break;
     case MC_SPIRO:
       // Дополнительный параметр представлен в приложении списком выбора
@@ -4773,8 +4796,14 @@ String getParam2ForMode(uint8_t mode) {
     case MC_LIGHTERS:
       // Эффект "Светлячки" имеет несколько вариантов - список выбора варианта отображения
       // Дополнительный параметр представлен в приложении списком выбора
-      //           Маркер типа - список выбора         0-3                    0               1        2                     3         
+      //           Маркер типа - список выбора         0-3                     0               1         2                     3         
       str = String(F("L>")) + String(effectScaleParam2[thisMode]) + String(F(">Случайный выбор,Светлячки,Мотыльки с крылышками,Мотыльки"));
+      break;
+    case MC_TREE:
+      // Эффект "Елка" имеет несколько вариантов - список выбора варианта отображения
+      // Дополнительный параметр представлен в приложении списком выбора
+      //           Маркер типа - список выбора         0-5                     0               1            2                      3              4               5           
+      str = String(F("L>")) + String(effectScaleParam2[thisMode]) + String(F(">Случайный выбор,Без движения,Движение в обе стороны,Движение влево,Движение вправо,Авто"));
       break;
       
     case MC_PAINTBALL:
@@ -4795,14 +4824,6 @@ String getParam2ForMode(uint8_t mode) {
       // Дополнительный параметр представлен в приложении чекбоксов - 0-выкл, 1-вкл
       //       Маркер типа - чекбокс                             false true            Текст чекбокса
       str = String(F("C>")) + (effectScaleParam2[thisMode] == 0 ? "0" : "1") + String(F(">Сегменты")); // "C>1>Сегменты"
-      break;
-    case MC_TREE:
-      // Эффект "Елка" имеет параметр - использовать чекбокс
-      // Выкл - елки не двигаются
-      // Вкл  - елки двигаются влево
-      // Дополнительный параметр представлен в приложении чекбоксов - 0-выкл, 1-вкл
-      //       Маркер типа - чекбокс                             false true            Текст чекбокса
-      str = String(F("C>")) + (effectScaleParam2[thisMode] == 0 ? "0" : "1") + String(F(">Движение")); // "C>1>Движение"
       break;
      case MC_FAIRY:
       // Эффект "Фея" имеет параметр - использовать чекбокс
