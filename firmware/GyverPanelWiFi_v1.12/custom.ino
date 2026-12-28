@@ -432,7 +432,7 @@ void processEffect(uint8_t aMode) {
     case MC_DAWN_ALARM:          dawnProcedure(); break;
     case MC_PATTERNS:            patternRoutine(); break;
     case MC_SINWAVES:            sinwavesRoutine(); break;
-    case MC_POPCORN:             popcornRoutine(); break;
+    case MC_CURLS:               curlsRoutine(); break;
     case MC_BALLS_BOUNCE:        bounceRoutine(); break;
     case MC_SPIRO:               spiroRoutine(); break;
     case MC_SMOKEBALLS:          smokeballsRoutine(); break;
@@ -564,7 +564,7 @@ void releaseEffectResources(uint8_t aMode) {
     case MC_DAWN_ALARM:          break;
     case MC_PATTERNS:            break;
     case MC_SINWAVES:            break;
-    case MC_POPCORN:             break;
+    case MC_CURLS:               break;
     case MC_BALLS_BOUNCE:        break;
     case MC_SPIRO:               break;
     case MC_SMOKEBALLS:          break;
@@ -826,7 +826,7 @@ void setTimersForMode(uint8_t aMode) {
       if (aMode == MC_SINWAVES) {
         effectTimer.setInterval(efSpeed);
       } else
-      if (aMode == MC_POPCORN) {
+      if (aMode == MC_CURLS) {
         effectTimer.setInterval(efSpeed);
       } else
       if (aMode == MC_BALLS_BOUNCE) {

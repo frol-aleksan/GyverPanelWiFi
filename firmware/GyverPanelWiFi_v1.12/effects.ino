@@ -4198,7 +4198,6 @@ void picassoSelector() {
 }
 
 // ============= ЭФФЕКТ МАРИО ===============
-//это однозначно оставляем
 //Палитра для Марио объявлена в самом начале файла вместе с остальными палитрами
 // Персонаж 7x8
 // Кадры: 0 - шаг, 1 - ноги вместе, 2 - прыжок
@@ -7719,94 +7718,14 @@ void popcornRestart_rocket(uint8_t r) {
   trackingObjectPosX[r] = random8(pWIDTH);
 }
 
-void popcornRoutine() {
-  if (loadingFlag) {
-    loadingFlag = false;
-    speedfactor = fmap((float)getEffectContrast(MC_POPCORN), 1., 255., 0.25, 1.0);
-    palette_number = getEffectScaleParamValue2(MC_POPCORN);
-    if (palette_number == 0 || palette_number == 56) startnum = random8(1, 56); //Если Случайный выбор или Авто, задать произвольный вариант (в Авто от него начинается отсчет)
-    else if (palette_number > 0 || palette_number < 56) startnum = palette_number;  //Если что-то из вариантов 1-55, берем только это значение
-    enlargedObjectNUM = map8(getEffectScaleParamValue(MC_POPCORN), 1, pWIDTH);   //количество частиц, которое можно задавать от 1 до pWIDTH через ползунок варианта
-    for (uint8_t r = 0; r < enlargedObjectNUM; r++) {
-      trackingObjectPosX[r] = random8(pWIDTH);
-      trackingObjectPosY[r] = random8(pHEIGHT);
-      trackingObjectSpeedX[r] = 0;
-      trackingObjectSpeedY[r] = -1;
-      trackingObjectHue[r] = random8();
-    }
-    FastLED.clear();
-  }
-  if (palette_number == 56) {  //автоперебор вариантов, если выбран вариант Авто, дается 10 сек на эффект
-    if (millis() - color_timer > 10000) {
-      color_timer = millis();
-      startnum++;
-      if (startnum > 55) startnum = 1;
-    }
-  }
-  switch (startnum) {
-    case 1:  currentPalette = CloudColors_p;         break;
-    case 2:  currentPalette = LavaColors_p;          break;
-    case 3:  currentPalette = PartyColors_p;         break;
-    case 4:  currentPalette = RainbowColors_p;       break;
-    case 5:  currentPalette = RainbowStripeColors_p; break;
-    case 6:  currentPalette = ForestColors_p;        break;
-    case 7:  currentPalette = AlcoholFireColors_p;   break;
-    case 8:  currentPalette = HeatColors_p;          break;
-    case 9:  currentPalette = WaterfallColors4in1_p; break;
-    case 10: currentPalette = WoodFireColors_p;      break;
-    case 11: currentPalette = NormalFire_p;          break;
-    case 12: currentPalette = NormalFire2_p;         break;
-    case 13: currentPalette = LithiumFireColors_p;   break;
-    case 14: currentPalette = SodiumFireColors_p;    break;
-    case 15: currentPalette = CopperFireColors_p;    break;
-    case 16: currentPalette = RubidiumFireColors_p;  break;
-    case 17: currentPalette = PotassiumFireColors_p; break;
-    case 18: currentPalette = OceanColors_p;         break;
-    case 19: currentPalette = Sunset_Real_gp;        break;
-    case 20: currentPalette = dkbluered_gp;          break;
-    case 21: currentPalette = Optimus_Prime_gp;      break;
-    case 22: currentPalette = warmGrad_gp;           break;
-    case 23: currentPalette = coldGrad_gp;           break;
-    case 24: currentPalette = hotGrad_gp;            break;
-    case 25: currentPalette = pinkGrad_gp;           break;
-    case 26: currentPalette = comfy_gp;              break;
-    case 27: currentPalette = cyperpunk_gp;          break;
-    case 28: currentPalette = girl_gp;               break;
-    case 29: currentPalette = xmas_gp;               break;
-    case 30: currentPalette = acid_gp;               break;
-    case 31: currentPalette = blueSmoke_gp;          break;
-    case 32: currentPalette = gummy_gp;              break;
-    case 33: currentPalette = aurora_gp;             break;
-    case 34: currentPalette = redwhite_gp;           break;
-    case 35: currentPalette = ib_jul01_gp;           break;
-    case 36: currentPalette = rgi_15_gp;             break;
-    case 37: currentPalette = retro2_16_gp;          break;
-    case 38: currentPalette = Analogous_1_gp;        break;
-    case 39: currentPalette = pinksplash_08_gp;      break;
-    case 40: currentPalette = pinksplash_07_gp;      break;
-    case 41: currentPalette = Coral_reef_gp;         break;
-    case 42: currentPalette = ocean_breeze_gp;       break;
-    case 43: currentPalette = landscape_64_gp;       break;
-    case 44: currentPalette = landscape_33_gp;       break;
-    case 45: currentPalette = rainbowsherbet_gp;     break;
-    case 46: currentPalette = gr65_hult_gp;          break;
-    case 47: currentPalette = GMT_drywet_gp;         break;
-    case 48: currentPalette = emerald_dragon_gp;     break;
-    case 49: currentPalette = Colorfull_gp;          break;
-    case 50: currentPalette = Pink_Purple_gp;        break;
-    case 51: currentPalette = autumn_19_gp;          break;
-    case 52: currentPalette = daybreak_gp;           break;
-    case 53: currentPalette = Blue_Cyan_Yellow_gp;   break;
-    case 54: currentPalette = bhw1_28_gp;            break;
-    case 55: currentPalette = rbw_gp;                break;
-  }
-  float popcornGravity = 0.1 * speedfactor;
+void popcornRoutine(CRGBPalette16 pal) {  
+  float popcornGravity = 0.1 * fmap((float)getEffectContrast(MC_BALLS_BOUNCE), 1., 255., 0.25, 1.0);
   fadeToBlackBy(leds, NUM_LEDS, 60);
   for (uint8_t r = 0; r < enlargedObjectNUM; r++) {
     trackingObjectPosX[r] += trackingObjectSpeedX[r] ;
     if (trackingObjectPosX[r] > pWIDTH - 1) trackingObjectPosX[r] = trackingObjectPosX[r] - (pWIDTH - 1);
     if (trackingObjectPosX[r] < 0) trackingObjectPosX[r] = pWIDTH - 1 + trackingObjectPosX[r];
-    trackingObjectPosY[r] += trackingObjectSpeedY[r] * speedfactor;
+    trackingObjectPosY[r] += trackingObjectSpeedY[r] * fmap((float)getEffectContrast(MC_BALLS_BOUNCE), 1., 255., 0.25, 1.0);
     if (trackingObjectPosY[r] > pHEIGHT - 1) {
       trackingObjectPosY[r] = pHEIGHT + pHEIGHT - 2 - trackingObjectPosY[r];
       trackingObjectSpeedY[r] = -trackingObjectSpeedY[r];
@@ -7827,13 +7746,11 @@ void popcornRoutine() {
     trackingObjectSpeedY[r] *= 0.875;
     // make the acme gray, because why not
     if (-0.004 > trackingObjectSpeedY[r] and trackingObjectSpeedY[r] < 0.004)
-      drawPixelXYF(trackingObjectPosX[r], trackingObjectPosY[r], (getEffectContrast(MC_POPCORN) & 0x01) ?
-                   ColorFromPalette(currentPalette, trackingObjectHue[r])
-                   : CRGB::Pink);
+      drawPixelXYF(trackingObjectPosX[r], trackingObjectPosY[r], (getEffectContrast(MC_BALLS_BOUNCE) & 0x01) ?
+                   ColorFromPalette(pal, trackingObjectHue[r]) : CRGB::Pink);
     else
-      drawPixelXYF(trackingObjectPosX[r], trackingObjectPosY[r], (getEffectContrast(MC_POPCORN) & 0x01) ?
-                   CRGB::Gray
-                   : ColorFromPalette(currentPalette, trackingObjectHue[r]));
+      drawPixelXYF(trackingObjectPosX[r], trackingObjectPosY[r], (getEffectContrast(MC_BALLS_BOUNCE) & 0x01) ?
+                   CRGB::Gray : ColorFromPalette(pal, trackingObjectHue[r]));
   }
 }
 
@@ -7841,6 +7758,89 @@ void popcornRoutine() {
 // Aurora : https://github.com/pixelmatix/aurora/blob/master/PatternBounce.h
 // Copyright(c) 2014 Jason Coon
 // v1.0 - Updating for GuverLamp v1.7 by Palpalych 14.04.2020
+//#define e_bnc_SIDEJUMP (false)
+PVector gravity = PVector(0, -0.0125);
+void bounce_Routine(CRGBPalette16 pal, bool e_bnc_SIDEJUMP) {
+  blurScreen(beatsin8(5U, 1U, 5U));
+  dimAll(255U - getEffectContrast(MC_BALLS_BOUNCE));
+  for (uint8_t i = 0; i < enlargedObjectNUM; i++) {
+    Boid boid = boids[i];
+    boid.applyForce(gravity);
+    boid.update();
+    if (boid.location.x >= pWIDTH) boid.location.x = boid.location.x - pWIDTH; // это только
+    else if (boid.location.x < 0) boid.location.x = boid.location.x + pWIDTH; // для субпиксельной версии
+    CRGB color = ColorFromPalette(pal, boid.colorIndex); // boid.colorIndex + hue
+    drawPixelXYF(boid.location.x, boid.location.y, color);
+    if (boid.location.y <= 0) {
+      boid.location.y = 0;
+      boid.velocity.y = -boid.velocity.y;
+      boid.velocity.x *= 0.9;
+      if (!random8() || boid.velocity.y < 0.01) {
+        if (e_bnc_SIDEJUMP == true)
+          boid.applyForce(PVector((float)random(127) / 255 - 0.25, (float)random(255) / 255));
+        else
+          boid.applyForce(PVector(0, (float)random(255) / 255));
+      }
+    }
+    boids[i] = boid;
+  }
+}
+void LeapersRestart_leaper(uint8_t l) {
+  // leap up and to the side with some random component
+  trackingObjectSpeedX[l] = (1 * (float)random8(1, 100) / 100);
+  trackingObjectSpeedY[l] = (2 * (float)random8(1, 100) / 100);
+  // for variety, sometimes go 50% faster
+  if (random8() < 12) {
+    trackingObjectSpeedX[l] += trackingObjectSpeedX[l] * 0.5;
+    trackingObjectSpeedY[l] += trackingObjectSpeedY[l] * 0.5;
+  }
+  // leap towards the centre of the screen
+  if (trackingObjectPosX[l] > (pWIDTH / 2)) {
+    trackingObjectSpeedX[l] = -trackingObjectSpeedX[l];
+  }
+}
+void LeapersMove_leaper(uint8_t l) {
+#define GRAVITY            0.06
+#define SETTLED_THRESHOLD  0.1
+#define WALL_FRICTION      0.95
+#define WIND               0.95    // wind resistance
+  trackingObjectPosX[l] += trackingObjectSpeedX[l];
+  trackingObjectPosY[l] += trackingObjectSpeedY[l];
+  // bounce off the floor and ceiling?
+  if (trackingObjectPosY[l] < 0 || trackingObjectPosY[l] > pHEIGHT - 1) {
+    trackingObjectSpeedY[l] = (-trackingObjectSpeedY[l] * WALL_FRICTION);
+    trackingObjectSpeedX[l] = ( trackingObjectSpeedX[l] * WALL_FRICTION);
+    trackingObjectPosY[l] += trackingObjectSpeedY[l];
+    if (trackingObjectPosY[l] < 0)
+      trackingObjectPosY[l] = 0; // settled on the floor?
+    if (trackingObjectPosY[l] <= SETTLED_THRESHOLD && fabs(trackingObjectSpeedY[l]) <= SETTLED_THRESHOLD) {
+      LeapersRestart_leaper(l);
+    }
+  }
+  // bounce off the sides of the screen?
+  if (trackingObjectPosX[l] <= 0 || trackingObjectPosX[l] >= pWIDTH - 1) {
+    trackingObjectSpeedX[l] = (-trackingObjectSpeedX[l] * WALL_FRICTION);
+    if (trackingObjectPosX[l] <= 0) {
+      trackingObjectPosX[l] = -trackingObjectPosX[l];
+    } else {
+      trackingObjectPosX[l] = pWIDTH + pWIDTH - 2 - trackingObjectPosX[l];
+    }
+  }
+  trackingObjectSpeedY[l] -= GRAVITY;
+  trackingObjectSpeedX[l] *= WIND;
+  trackingObjectSpeedY[l] *= WIND;
+}
+
+void Leapers_Routine(CRGBPalette16 pal) {
+  blurScreen(beatsin8(5U, 1U, 5U));
+  dimAll(255U - getEffectContrast(MC_BALLS_BOUNCE));
+  for (uint8_t i = 0; i < enlargedObjectNUM; i++) {
+    LeapersMove_leaper(i);
+    drawPixelXYF(trackingObjectPosX[i], trackingObjectPosY[i], ColorFromPalette(pal, trackingObjectHue[i]));
+  };
+  blurScreen(20);
+}
+
 uint8_t bounce_type = 0;
 void bounceRoutine() {
   if (loadingFlag) {
@@ -7848,7 +7848,7 @@ void bounceRoutine() {
     enlargedObjectNUM = map8(getEffectScaleParamValue(MC_BALLS_BOUNCE), 1, pWIDTH);   //количество частиц, которое можно задавать от 1 до pWIDTH через ползунок варианта
     bounce_type = (specialTextEffectParam >= 0) ? specialTextEffectParam : getEffectScaleParamValue2(MC_BALLS_BOUNCE); // Если авто - генерировать один из типов - Вариант 1, Вариант 2
     startnum = random8(1, 56); //задаем произвольно палитру из списка
-    if (bounce_type == 0 || bounce_type > 2) bounce_type = random8(1, 3);
+    if (bounce_type == 0 || bounce_type > 4) bounce_type = random8(1, 5);
     if (bounce_type == 1) {
       for (uint8_t i = 0 ; i < enlargedObjectNUM ; i++) {
         trackingObjectPosX[i] = random8(pWIDTH);
@@ -7856,7 +7856,7 @@ void bounceRoutine() {
         trackingObjectHue[i] = random8();
       }
     }
-    if (bounce_type == 2) {
+    if (bounce_type == 2 || bounce_type == 3) {
       uint8_t colorWidth = 256U / enlargedObjectNUM;
       for (uint8_t i = 0; i < enlargedObjectNUM; i++) {
         Boid boid = Boid(i % pWIDTH, 0);
@@ -7866,6 +7866,16 @@ void bounceRoutine() {
         boid.maxforce = 10;
         boid.maxspeed = 10;
         boids[i] = boid;
+      }
+    }
+    if (bounce_type == 4) {
+      enlargedObjectNUM = map8(getEffectScaleParamValue(MC_BALLS_BOUNCE), 1, pWIDTH);   //количество частиц, которое можно задавать от 1 до pWIDTH через ползунок варианта
+      for (uint8_t r = 0; r < enlargedObjectNUM; r++) {
+        trackingObjectPosX[r] = random8(pWIDTH);
+        trackingObjectPosY[r] = random8(pHEIGHT);
+        trackingObjectSpeedX[r] = 0;
+        trackingObjectSpeedY[r] = -1;
+        trackingObjectHue[r] = random8();
       }
     }
     FastLED.clear();
@@ -7929,92 +7939,10 @@ void bounceRoutine() {
   }
   switch (bounce_type) {
     case 1: Leapers_Routine(currentPalette); break;
-    case 2: bounce_Routine(currentPalette); break;
+    case 2: bounce_Routine(currentPalette, true); break;
+    case 3: bounce_Routine(currentPalette, false); break;
+    case 4: popcornRoutine(currentPalette); break;
   }
-}
-
-#define e_bnc_SIDEJUMP (true)
-PVector gravity = PVector(0, -0.0125);
-void bounce_Routine(CRGBPalette16 pal) {
-  blurScreen(beatsin8(5U, 1U, 5U));
-  dimAll(255U - getEffectContrast(MC_BALLS_BOUNCE));
-  for (uint8_t i = 0; i < enlargedObjectNUM; i++) {
-    Boid boid = boids[i];
-    boid.applyForce(gravity);
-    boid.update();
-    if (boid.location.x >= pWIDTH) boid.location.x = boid.location.x - pWIDTH; // это только
-    else if (boid.location.x < 0) boid.location.x = boid.location.x + pWIDTH; // для субпиксельной версии
-    CRGB color = ColorFromPalette(pal, boid.colorIndex); // boid.colorIndex + hue
-    drawPixelXYF(boid.location.x, boid.location.y, color);
-    if (boid.location.y <= 0) {
-      boid.location.y = 0;
-      boid.velocity.y = -boid.velocity.y;
-      boid.velocity.x *= 0.9;
-      if (!random8() || boid.velocity.y < 0.01) {
-#if e_bnc_SIDEJUMP
-        boid.applyForce(PVector((float)random(127) / 255 - 0.25, (float)random(255) / 255));
-#else
-        boid.applyForce(PVector(0, (float)random(255) / 255));
-#endif
-      }
-    }
-    boids[i] = boid;
-  }
-}
-void LeapersRestart_leaper(uint8_t l) {
-  // leap up and to the side with some random component
-  trackingObjectSpeedX[l] = (1 * (float)random8(1, 100) / 100);
-  trackingObjectSpeedY[l] = (2 * (float)random8(1, 100) / 100);
-  // for variety, sometimes go 50% faster
-  if (random8() < 12) {
-    trackingObjectSpeedX[l] += trackingObjectSpeedX[l] * 0.5;
-    trackingObjectSpeedY[l] += trackingObjectSpeedY[l] * 0.5;
-  }
-  // leap towards the centre of the screen
-  if (trackingObjectPosX[l] > (pWIDTH / 2)) {
-    trackingObjectSpeedX[l] = -trackingObjectSpeedX[l];
-  }
-}
-void LeapersMove_leaper(uint8_t l) {
-#define GRAVITY            0.06
-#define SETTLED_THRESHOLD  0.1
-#define WALL_FRICTION      0.95
-#define WIND               0.95    // wind resistance
-  trackingObjectPosX[l] += trackingObjectSpeedX[l];
-  trackingObjectPosY[l] += trackingObjectSpeedY[l];
-  // bounce off the floor and ceiling?
-  if (trackingObjectPosY[l] < 0 || trackingObjectPosY[l] > pHEIGHT - 1) {
-    trackingObjectSpeedY[l] = (-trackingObjectSpeedY[l] * WALL_FRICTION);
-    trackingObjectSpeedX[l] = ( trackingObjectSpeedX[l] * WALL_FRICTION);
-    trackingObjectPosY[l] += trackingObjectSpeedY[l];
-    if (trackingObjectPosY[l] < 0)
-      trackingObjectPosY[l] = 0; // settled on the floor?
-    if (trackingObjectPosY[l] <= SETTLED_THRESHOLD && fabs(trackingObjectSpeedY[l]) <= SETTLED_THRESHOLD) {
-      LeapersRestart_leaper(l);
-    }
-  }
-  // bounce off the sides of the screen?
-  if (trackingObjectPosX[l] <= 0 || trackingObjectPosX[l] >= pWIDTH - 1) {
-    trackingObjectSpeedX[l] = (-trackingObjectSpeedX[l] * WALL_FRICTION);
-    if (trackingObjectPosX[l] <= 0) {
-      trackingObjectPosX[l] = -trackingObjectPosX[l];
-    } else {
-      trackingObjectPosX[l] = pWIDTH + pWIDTH - 2 - trackingObjectPosX[l];
-    }
-  }
-  trackingObjectSpeedY[l] -= GRAVITY;
-  trackingObjectSpeedX[l] *= WIND;
-  trackingObjectSpeedY[l] *= WIND;
-}
-
-void Leapers_Routine(CRGBPalette16 pal) {
-  blurScreen(beatsin8(5U, 1U, 5U));
-  dimAll(255U - getEffectContrast(MC_BALLS_BOUNCE));
-  for (uint8_t i = 0; i < enlargedObjectNUM; i++) {
-    LeapersMove_leaper(i);
-    drawPixelXYF(trackingObjectPosX[i], trackingObjectPosY[i], ColorFromPalette(pal, trackingObjectHue[i]));
-  };
-  blurScreen(20);
 }
 
 // ============= ЭФФЕКТ ПРИТЯЖЕНИЕ ===============
@@ -11326,24 +11254,29 @@ void TixyLand() {
 // непрерывные, пиксель k занимает отрезок [k, k+1). След мяча - затухание прошлого кадра.
 // Бегунок Масштаб - цвет ракеток (мяч противоположного оттенка, на 100 - белые ракетки),
 // Скорость - скорость мяча, от 6 до 45 строк в секунду; кадр 20 мс.
-
 #define PONG_PADDLE_WIDTH   (4.0F)    // ширина ракетки
 #define PONG_BALL_HALF      (1.0F)    // половина стороны мяча
 #define PONG_AIM_ERROR      (2.8F)    // ошибка прицела
 #define PONG_TRAIL_FADE     (90U)     // затухание следа
 #define PONG_FLASH_RISE_MS  (150U)    // время нарастания вспышки
-#define PONG_FLASH_MS       (1500U)    // общая длительность вспышки
-#define PONG_FLASH_BRIGHT   (100U)     // яркость вспышки, было 50
+#define PONG_FLASH_MS       (1500U)   // общая длительность вспышки
+#define PONG_FLASH_BRIGHT   (100U)    // яркость вспышки, было 50
 #define PONG_SCORE_MS       (2500U)   // время показа счёта
-#define PONG_WIN_SCORE      (9U)      // очки для победы  
-
+#define PONG_WIN_SCORE      (9U)      // очки для победы
+ 
 static float pongWrap(float a, float b, bool bounce)  // Разность координат с учётом режима игры
 {
-  float width = (direct == 0) ? pWIDTH : pHEIGHT;
   if (bounce)
     return a - b;
-  return fmodf(a - b + width * 1.5F, width) - width / 2.0F;
+  float width = (direct == 0) ? pWIDTH : pHEIGHT;
+  float d = fmodf(a - b, width);  // кратчайший путь по кругу
+  if (d >= width / 2.0F)
+    d -= width;
+  else if (d < -width / 2.0F)
+    d += width;
+  return d;
 }
+ 
 static void pongMoveBallX(float &x, float &vx, float width, bool bounce)  // Перемещение мяча по поперечной оси
 {
   if (!bounce)
@@ -11374,6 +11307,7 @@ static void pongMoveBallX(float &x, float &vx, float width, bool bounce)  // П�
     }
   }
 }
+ 
 static float pongPaddlePosition(float x, float width, bool bounce)  // Ограничение положения ракетки
 {
   if (!bounce)
@@ -11383,9 +11317,10 @@ static float pongPaddlePosition(float x, float width, bool bounce)  // Огра�
     return width / 2.0F;
   return constrain(x, half, width - half);
 }
+ 
 // Отрисовка прямоугольника со сглаживанием
-// direct == 0: ширина pWIDTH, высота pHEIGHT
-// direct == 1: ширина pHEIGHT, высота pWIDTH
+// direct == 0: ширина поля pWIDTH, высота pHEIGHT (ракетки снизу и сверху)
+// direct == 1: ширина поля pHEIGHT, высота pWIDTH (ракетки слева и справа)
 static void pongRect(float x0, float x1, float y0, float y1, CRGB color, bool bounce)
 {
   const uint8_t width = (direct == 0) ? pWIDTH : pHEIGHT;
@@ -11395,7 +11330,7 @@ static void pongRect(float x0, float x1, float y0, float y1, CRGB color, bool bo
     float cx = fminf(x1, x + 1.0F) - fmaxf(x0, (float)x);
     if (cx <= 0.0F)
       continue;
-    if (bounce && (x < 0 || x >= width))  // В бесшовном режиме переносим изображение через край, в режиме отскока обрезаем по границе
+    if (bounce && (x < 0 || x >= width))  // В режиме отскока обрезаем по границе, в бесшовном переносим через край
       continue;
     uint8_t column = (uint8_t)((x % width + width) % width);
     for (int16_t y = (int16_t)floorf(y0); y < (int16_t)ceilf(y1); y++)
@@ -11412,6 +11347,7 @@ static void pongRect(float x0, float x1, float y0, float y1, CRGB color, bool bo
     }
   }
 }
+ 
 void pingPongRoutine() {
   static float ballX, ballY, ballVX, ballVY;
   static float paddleX[2];
@@ -11421,23 +11357,10 @@ void pingPongRoutine() {
   static uint32_t pauseUntil;
   static bool serve;
   static bool gameOver;
-  bool wallbounce;
+  static bool wallbounce;  // false - бесшовный режим, true - отскок от стенок
   if (loadingFlag)
   {
     loadingFlag = false;
-    #if (DEVICE_TYPE == 0) 
-      direct = 0;  // 0 - бесшовный режим, 1 - отскок от стенок
-      wallbounce = false;
-    #else 
-      wallbounce = true;
-      if (pWIDTH > pHEIGHT)
-        direct = 0;
-      else if (pWIDTH < pHEIGHT)
-        direct = 1;
-      else
-       direct = random8(2);    //сюда добавить условие на запуск бесшовной игры в вертикальной ориентации
-    #endif
-    
     float width = (direct == 0) ? pWIDTH : pHEIGHT;
     paddleX[0] = paddleX[1] = width / 2.0F;
     score[0] = score[1] = 0U;
@@ -11447,6 +11370,26 @@ void pingPongRoutine() {
     gameOver = false;
     ledsClear();
   }
+  if (getEffectScaleParamValue2(MC_PONG) == 0)  //игра с отскоком вертикальная
+    {
+      wallbounce = true;
+      direct = 0;
+    }
+    if (getEffectScaleParamValue2(MC_PONG) == 1)  //игра с отскоком горизонтальная
+    {
+      wallbounce = true;
+      direct = 1;
+    }
+    if (getEffectScaleParamValue2(MC_PONG) == 2)  //бесшовная игра вертикальная
+    {
+      wallbounce = false;
+      direct = 0;
+    }
+    if (getEffectScaleParamValue2(MC_PONG) == 3)  //бесшовная игра горизонтальная
+    {
+      wallbounce = false;
+      direct = 1;
+    }
   // Параметры игры
   float speed = 0.12F + 128 * 0.00306F;
   const float width = (direct == 0) ? pWIDTH : pHEIGHT;
@@ -11514,7 +11457,7 @@ void pingPongRoutine() {
       serve = true;
     }
   }
-  uint32_t sinceMiss = millis() - missAt; // Вспышка после промаха
+  uint32_t sinceMiss = millis() - missAt;  // Вспышка после промаха
   if (sinceMiss < PONG_FLASH_MS)
   {
     uint8_t level = (sinceMiss < PONG_FLASH_RISE_MS) ? sinceMiss * 255U / PONG_FLASH_RISE_MS : 255U - (sinceMiss - PONG_FLASH_RISE_MS) * 255U / (PONG_FLASH_MS - PONG_FLASH_RISE_MS);
@@ -11524,7 +11467,7 @@ void pingPongRoutine() {
     ledsClear();
   else
     nscale8(leds, NUM_LEDS, PONG_TRAIL_FADE);
-  for (uint8_t p = 0; p < 2; p++) // Отрисовка ракеток
+  for (uint8_t p = 0; p < 2; p++)  // Отрисовка ракеток
   {
     uint8_t row = p ? height - 1U : 0U;
     if (sinceMiss >= PONG_FLASH_MS)
@@ -11543,20 +11486,21 @@ void pingPongRoutine() {
   {
     if (!gameOver || sinceMiss < PONG_FLASH_MS)
       return;
-    ledsClear(); //добавляем очистку экрана, чобы палки при выводе счета не мешались
-    if (pWIDTH >= 10 && pHEIGHT >= 8) //если матрица достаточно широкая и позволяет вписать две цифры в один ряд
+    ledsClear();  // очищаем экран, чтобы ракетки не мешали выводу счёта
+    if (pWIDTH >= 10 && pHEIGHT >= 5)  // две цифры в один ряд
     {
-      drawDig3x5((pWIDTH / 2 - 5), pHEIGHT / 2U - 2U, score[1] % 10U, CHSV(hue + 128U, 255U, 255U));
-      drawDig3x5((pWIDTH / 2 - 5) + 7, pHEIGHT / 2U - 2U, score[0] % 10U, CHSV(hue + 128U, 255U, 255U)); 
-    } 
-    if (pWIDTH < 10 && pHEIGHT >= 11) //если матрица узкая, но высокая, цифры ставим колонкой
+      uint8_t left = (direct == 1) ? 0U : 1U;  // чей счёт выводить слева
+      drawDig3x5((pWIDTH / 2 - 5), pHEIGHT / 2U - 2U, score[left] % 10U, CHSV(hue + 128U, 255U, 255U));
+      drawDig3x5((pWIDTH / 2 - 5) + 7, pHEIGHT / 2U - 2U, score[1U - left] % 10U, CHSV(hue + 128U, 255U, 255U));
+    }
+    if (pWIDTH < 10 && pHEIGHT >= 11)  // матрица узкая, но высокая: цифры колонкой
     {
       drawDig3x5((pWIDTH / 2 - 1), (pHEIGHT / 2U + 1U), score[1] % 10U, CHSV(hue + 128U, 255U, 255U));
       drawDig3x5((pWIDTH / 2 - 1), (pHEIGHT / 2U + 1U) - 6, score[0] % 10U, CHSV(hue + 128U, 255U, 255U));
     }
     return;
   }
-  pongRect(ballX - PONG_BALL_HALF, ballX + PONG_BALL_HALF, ballY - PONG_BALL_HALF, ballY + PONG_BALL_HALF, CHSV(hue + 128U, 120U, 255U), wallbounce); // Отрисовка мяча
+  pongRect(ballX - PONG_BALL_HALF, ballX + PONG_BALL_HALF, ballY - PONG_BALL_HALF, ballY + PONG_BALL_HALF, CHSV(hue + 128U, 120U, 255U), wallbounce);  // Отрисовка мяча
 }
 
 // ============== Spindle ==============
@@ -11613,6 +11557,109 @@ void Spin() {
   } else {
       hue += 3;
     }
+}
+
+// =====================================
+//            Flower Ruta
+//    © Stepko and © Sutaburosu
+//     Adaptation © SlingMaster
+//       Modifed © alvikskor
+// =====================================
+void FlowerRuta() {
+  uint8_t Petals = getEffectScaleParamValue(MC_CURLS) / 10;
+  uint16_t color_speed;
+  step = getEffectScaleParamValue(MC_CURLS) % 10;
+  if (step < 5) color_speed = scale / (3 - step/2);
+  else color_speed = scale * (step/2 - 1);
+  scale ++;
+  for (uint8_t x = 0; x < pWIDTH; x++) {
+    for (uint8_t y = 0; y < pHEIGHT; y++) {
+      byte angle = noise_3d[0][x][y];
+      byte radius = noise_3d[1][x][y];
+      leds[XY(x, y)] = CHSV(color_speed + radius * (255 / pWIDTH), 255, sin8(sin8(scale + angle * Petals + ( radius * (255 / pWIDTH))) + scale * 4 + sin8(scale * 4 - radius * (255 / pWIDTH)) + angle * Petals));
+    }
+  }
+}
+
+// ============ Octopus ===========
+//        © Stepko and Sutaburosu
+//    Adapted and modifed © alvikskor
+//             Осьминог
+// --------------------------------------
+//Idea from https://www.youtube.com/watch?v=HsA-6KIbgto&ab_channel=GreatScott%21
+void Octopus() {
+  uint8_t legs = getEffectScaleParamValue(MC_CURLS) / 10;
+  uint16_t color_speed;
+  step = getEffectScaleParamValue(MC_CURLS) % 10;
+  if (step < 5) color_speed = scale / (3 - step/2);
+  else color_speed = scale * (step/2 - 1);
+  scale ++;
+  for (uint8_t x = 0; x < pWIDTH; x++) {
+    for (uint8_t y = 0; y < pHEIGHT; y++) {
+      byte angle = noise_3d[0][x][y];
+      byte radius = noise_3d[1][x][y];
+      leds[XY(x, y)] = CHSV(color_speed - radius * (255 / pWIDTH), 255,sin8(sin8((angle*4-(radius * (255 / pWIDTH)))/4+scale) + radius * (255 / pWIDTH) - scale*2 + angle * legs));
+    }
+  }
+}
+
+// =====================================
+//              RadialWave
+//            Радиальная волна
+//               © Stepko
+// =====================================
+void RadialWave() {
+  uint8_t legs = getEffectScaleParamValue(MC_CURLS) / 10;
+  uint16_t color_speed;
+  step = getEffectScaleParamValue(MC_CURLS) % 10;
+  if (step < 5) color_speed = scale / (3 - step/2);
+  else color_speed = scale * (step/2 - 1);
+  scale++;
+  for (uint8_t x = 0; x < pWIDTH; x++) {
+    for (uint8_t y = 0; y < pHEIGHT; y++) {
+      byte angle = noise_3d[0][x][y];
+      byte radius = noise_3d[1][x][y];
+      leds[XY(x, y)] = CHSV(color_speed + radius * (255 / pWIDTH), 255, sin8(scale * 4 + sin8(scale * 4 - radius * (255 / pWIDTH)) + angle * legs));
+    }
+  }
+}
+
+uint8_t curlstype = 0;
+uint8_t curlsnum = 0;
+uint32_t curlstimer;
+void curlsRoutine()
+{
+  if (loadingFlag) {
+    loadingFlag = false;
+    curlstype = getEffectScaleParamValue2(MC_CURLS);
+    if (curlstype == 0) curlstype = random8(1, 4);
+    else if (curlstype > 3) curlsnum = random8(1, 4);
+    for (int x = 0; x < (int)pWIDTH; x++) {
+      for (int y = 0; y < (int)pHEIGHT; y++) {
+        int dx = x - (int)pWIDTH / 2;
+        int dy = y - (int)pHEIGHT / 2;
+        noise_3d[0][x][y] = (atan2(dx, dy) / PI) * 128 + 127; // thanks ldirko
+        noise_3d[1][x][y] = hypot(dx, dy);
+      }
+    }
+  }
+  switch (curlstype) {
+    case 1: FlowerRuta(); break;
+    case 2: Octopus(); break;
+    case 3: RadialWave(); break;
+    case 4: {
+      if (millis() - curlstimer > 10000) { //каждые 10 секунд меняем вариант эффекта
+        curlstimer = millis();
+        curlsnum++;
+        if (curlsnum > 3) curlsnum = 1;
+      }
+      switch (curlsnum) {
+        case 1: FlowerRuta(); break;
+        case 2: Octopus(); break;
+        case 3: RadialWave(); break;
+      }
+    } break;
+  }
 }
 
 //Здесь находится код вроде как работающих, но по тем или иным причинам не задействованных в прошивке эффектов
@@ -11886,6 +11933,44 @@ currentPalette = ForestColors_p;
   }
   blur2d(leds, pWIDTH, pHEIGHT, 64);
 }*/
+
+/*
+// =====================================
+//           Rainbow Tornado
+//  base code © Stepko, © Sutaburosu
+//        and © SlingMaster
+//   adapted and modifed © alvikskor
+//              Торнадо
+//Эффект работает, рисует вращающуюся вокруг угла радугу, но хз
+// =====================================
+const byte OFFSET = 1U;
+const uint8_t H = pHEIGHT - OFFSET;
+//void Tornado() {
+void Spin() {
+  if (loadingFlag) {
+    //scale = 1;
+    loadingFlag = 0;
+
+    //FastLED.clear();
+    for (int x = 0; x < (int)pWIDTH; x++) {
+    for (int y = 0; y < (int)pHEIGHT; y++) {
+      int dx = x - (int)pWIDTH / 2;
+      int dy = y - (int)pHEIGHT / 2;
+        noise_3d[0][x][y + OFFSET] = 128 * (atan2(y, x) / PI);
+        noise_3d[1][x][y + OFFSET] = hypot(x, y);                    // thanks Sutaburosu
+      }
+    }
+  }
+  scale += 128 / 10;
+  for (uint8_t x = 0; x < pWIDTH; x++) {
+    for (uint8_t y = 0; y < pHEIGHT; y++) {
+      byte angle = noise_3d[0][x][y];
+      byte radius = noise_3d[1][x][y];
+      leds[XY(x, y)] = CHSV((angle * getEffectScaleParamValue(MC_SPIN) / 10) - scale + (radius * getEffectScaleParamValue(MC_SPIN) / 10), min(((uint16_t)y*512U/(uint16_t)pHEIGHT),255U), (y < (pHEIGHT/8) ? 255 - (((pHEIGHT/8) - y) * 16) : 255));
+    }
+  }
+}
+*/
 
 /*
 // =========== Rainbow Spot ============
